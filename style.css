@@ -1,0 +1,59 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+*:before,
+*:after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --primary-color: #173650;
+  --bg-color: #edf3f7;
+  --white: #ffffff;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--bg-color);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--primary-color);
+}
+
+header {
+  height: 100px;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.wrapper {
+  border: 2px solid;
+  padding: 20px;
+  border-radius: 15px;
+  min-height: fit-content;
+  max-height: fit-content;
+}
+
+.expense-summary {
+  display: flex;
+  gap: 20px;
+}
+.card {
+  background-color: var(--white);
+  width: 100%;
+  padding: 20px;
+  border-radius: 15px;
+}
