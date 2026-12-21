@@ -1,20 +1,30 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
 
-*:before,
-*:after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+/* Variables */
 
 :root {
   --primary-color: #173650;
   --bg-color: #edf3f7;
   --white: #ffffff;
+  --secondary-color: #536779;
+  --border-color: #e1e8ed;
+  --danger-color: #dc2626;
+
+  --border-radius: 15px;
+  --spacing: 20px;
+  --font-family: "Poppins", sans-serif;
+}
+
+/* Reset & Base Styles */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-family);
   min-height: 100vh;
   margin: 0;
   background-color: var(--bg-color);
@@ -26,34 +36,194 @@ h3 {
   color: var(--primary-color);
 }
 
+input,
+select,
+button {
+  font-family: inherit;
+}
+
+button,
+select {
+  cursor: pointer;
+}
+
+/* Page Layout */
+
 header {
-  height: 100px;
+  display: flex;
   justify-content: center;
   align-items: center;
-  display: flex;
+  height: 100px;
 }
 
 main {
   display: flex;
   justify-content: center;
-  min-height: 100vh;
+  align-items: flex-start;
 }
 
 .wrapper {
-  border: 2px solid;
-  padding: 20px;
-  border-radius: 15px;
-  min-height: fit-content;
-  max-height: fit-content;
+  border: 2px solid var(--primary-color);
+  padding: var(--spacing);
+  border-radius: var(--border-radius);
 }
+
+/* Shared Containers */
+
+.card,
+.expense-form-container,
+.transaction-history-container {
+  background-color: var(--white);
+  width: 100%;
+  padding: var(--spacing);
+  border-radius: var(--border-radius);
+  margin-top: var(--spacing);
+}
+
+.summary-label {
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+/* Expense Summary */
 
 .expense-summary {
   display: flex;
-  gap: 20px;
+  gap: var(--spacing);
 }
-.card {
-  background-color: var(--white);
+
+.summary-data {
+  font-size: x-large;
+}
+
+/* Expense Form */
+
+.expense-form {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr;
+  gap: 10px;
+}
+
+.expense-form input,
+.expense-form select,
+.expense-form button {
+  border: 1px solid var(--primary-color);
+  border-radius: var(--border-radius);
+  padding: 15px 10px;
+  margin-top: 10px;
   width: 100%;
-  padding: 20px;
-  border-radius: 15px;
+  min-width: 0;
+}
+
+.expense-desc,
+.submit-btn {
+  grid-column: 1 / -1;
+}
+
+.submit-btn {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+.submit-btn:hover {
+  opacity: 0.9;
+}
+
+/* Transaction Controls */
+
+.transaction-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.filter-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-controls select {
+  border: none;
+  background-color: transparent;
+  color: var(--primary-color);
+  padding: 5px;
+}
+
+/* Transaction Table */
+
+.transaction-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.transaction-table th,
+.transaction-table td {
+  padding: 15px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.transaction-table th {
+  color: var(--secondary-color);
+  font-weight: 500;
+  font-size: 12px;
+}
+
+.transaction-table td:first-child,
+.transaction-table td:nth-child(4) {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.transaction-table th:nth-child(4),
+.transaction-table td:nth-child(4) {
+  text-align: right;
+}
+
+.transaction-table td:last-child {
+  white-space: nowrap;
+}
+
+.transaction-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.transaction-table tbody tr:hover {
+  background-color: var(--bg-color);
+}
+
+/* Transaction Actions */
+
+.edit-btn,
+.delete-btn {
+  background: none;
+  border: none;
+  font-size: 13px;
+  padding: 5px;
+}
+
+.edit-btn {
+  color: var(--primary-color);
+}
+
+.delete-btn {
+  color: var(--danger-color);
+}
+
+.edit-btn:hover,
+.delete-btn:hover {
+  text-decoration: underline;
+}
+
+/* Accessibility */
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
 }

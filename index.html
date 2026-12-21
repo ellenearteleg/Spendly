@@ -4,64 +4,208 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="style.css" />
-    <script src="script.js defer"></script>
+    <script src="script.js" defer></script>
     <title>Spendly</title>
   </head>
+
   <body>
-    <header><h1>Spendly</h1></header>
+    <header>
+      <h1>Spendly</h1>
+    </header>
+
     <main>
       <div class="wrapper">
-        <h2>Expense Tracker</h2>
-        <div class="expense-summary">
-          <div class="total-expenses card">
-            <span class="summary-labels">TOTAL EXPENSES</span> <br />
-            <span class="summary-data">$142.50</span>
+        <!-- Expense Summary  -->
+        <section class="expense-summary" aria-label="Expense summary">
+          <div class="card">
+            <span class="summary-label">Total Expenses</span>
+            <br />
+            <span class="summary-data" id="total-expenses">$148.50</span>
           </div>
-          <div class="transactions card">
-            <span class="summary-labels">TRANSACTIONS</span> <br />
-            <span class="summary-data">4</span>
+
+          <div class="card">
+            <span class="summary-label">Transactions</span>
+            <br />
+            <span class="summary-data" id="transaction-count">4</span>
           </div>
-        </div>
-        <div class="expense-form">
-          <p>Add expense</p>
-          <form id="expense-form" action="">
+        </section>
+
+        <!-- Expense Form -->
+        <section class="expense-form-container" aria-label="Add expense">
+          <span class="summary-label">Add expense</span>
+
+          <form id="expense-form" class="expense-form">
             <input
               type="text"
-              name="expense description"
+              name="description"
+              class="expense-desc"
               id="expense-desc"
               placeholder="Description"
+              aria-label="Expense description"
+              required
             />
+
             <input
               type="text"
-              name="expense amount"
-              id="expense-amount"
+              name="amount"
+              class="expense-amt"
+              id="expense-amt"
               inputmode="decimal"
               placeholder="$0.00"
+              aria-label="Expense amount"
+              required
             />
-            <select id="Category" name="Category">
-              <option value="Food & Groceries">Food & Groceries</option>
-              <option value="Dining & Takeaway">Dining & Takeaway</option>
+
+            <select
+              id="category"
+              class="category"
+              name="category"
+              aria-label="Expense category"
+              required
+            >
+              <option value="Food &amp; Groceries">Food &amp; Groceries</option>
+              <option value="Dining &amp; Takeaway">
+                Dining &amp; Takeaway
+              </option>
               <option value="Transport">Transport</option>
-              <option value="Housing & Rent">Housing & Rent</option>
-              <option value="Bills & Utilities">Bills & Utilities</option>
+              <option value="Housing &amp; Rent">Housing &amp; Rent</option>
+              <option value="Bills &amp; Utilities">
+                Bills &amp; Utilities
+              </option>
               <option value="Shopping">Shopping</option>
-              <option value="Health & Wellness">Health & Wellness</option>
+              <option value="Health &amp; Wellness">
+                Health &amp; Wellness
+              </option>
               <option value="Entertainment">Entertainment</option>
               <option value="Education">Education</option>
               <option value="Other">Other</option>
             </select>
-            <input type="date" />
-            <button type="submit">Add expense</button>
+
+            <input
+              type="date"
+              class="expense-date"
+              id="expense-date"
+              name="date"
+              aria-label="Expense date"
+              required
+            />
+
+            <button type="submit" class="submit-btn" id="submit-btn">
+              Add expense
+            </button>
           </form>
-        </div>
-        <div class="transaction-history">
-          Transactions
-          <div class="history-item">
-            <p>Groceries</p>
-            <p>Food</p>
-            <p>$65.00</p>
+        </section>
+
+        <!-- Transaction History -->
+        <section
+          class="transaction-history-container"
+          aria-label="Transaction history"
+        >
+          <div class="transaction-history-header">
+            <span class="summary-label">Transactions</span>
+
+            <!-- Filter and Sort Controls -->
+            <div class="filter-controls">
+              <select
+                id="category-filter"
+                class="category"
+                name="category-filter"
+                aria-label="Filter by category"
+              >
+                <option value="all">All Categories</option>
+                <option value="Food &amp; Groceries">
+                  Food &amp; Groceries
+                </option>
+                <option value="Dining &amp; Takeaway">
+                  Dining &amp; Takeaway
+                </option>
+                <option value="Transport">Transport</option>
+                <option value="Housing &amp; Rent">Housing &amp; Rent</option>
+                <option value="Bills &amp; Utilities">
+                  Bills &amp; Utilities
+                </option>
+                <option value="Shopping">Shopping</option>
+                <option value="Health &amp; Wellness">
+                  Health &amp; Wellness
+                </option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Education">Education</option>
+                <option value="Other">Other</option>
+              </select>
+
+              <select
+                id="sort"
+                class="sort"
+                name="sort"
+                aria-label="Sort transactions"
+              >
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="highest">Highest amount</option>
+                <option value="lowest">Lowest amount</option>
+              </select>
+            </div>
           </div>
-        </div>
+
+          <!-- Transaction Table -->
+          <table class="transaction-table" aria-label="Expense transactions">
+            <thead>
+              <tr>
+                <th scope="col">Description</th>
+                <th scope="col">Category</th>
+                <th scope="col">Date</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="transaction-list">
+              <tr>
+                <td>Jollibee</td>
+                <td>Dining &amp; Takeaway</td>
+                <td><time datetime="2026-12-22">22/12/2026</time></td>
+                <td>$26.00</td>
+                <td>
+                  <button type="button" class="edit-btn">Edit</button>
+                  <button type="button" class="delete-btn">Delete</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>Groceries</td>
+                <td>Food &amp; Groceries</td>
+                <td><time datetime="2026-12-21">21/12/2026</time></td>
+                <td>$65.00</td>
+                <td>
+                  <button type="button" class="edit-btn">Edit</button>
+                  <button type="button" class="delete-btn">Delete</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>Train fare</td>
+                <td>Transport</td>
+                <td><time datetime="2026-12-20">20/12/2026</time></td>
+                <td>$12.50</td>
+                <td>
+                  <button type="button" class="edit-btn">Edit</button>
+                  <button type="button" class="delete-btn">Delete</button>
+                </td>
+              </tr>
+
+              <tr>
+                <td>Internet</td>
+                <td>Bills &amp; Utilities</td>
+                <td><time datetime="2026-12-19">19/12/2026</time></td>
+                <td>$45.00</td>
+                <td>
+                  <button type="button" class="edit-btn">Edit</button>
+                  <button type="button" class="delete-btn">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
       </div>
     </main>
   </body>
